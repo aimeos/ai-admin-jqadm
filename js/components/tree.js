@@ -40,7 +40,7 @@ Aimeos.components['tree'] = {
 					</ul>
 				</div>
 				<a class="label" :class="'node-status-' + node.status"
-					:href="node.id ? url.replace(/_id_/, node.id).replace(/_code_/, node.code) : '#'"
+					:href="node.id && !node._more ? url.replace(/_id_/, node.id).replace(/_code_/, node.code) : '#'"
 					:draggable="canMove(stat)"
 					@click="load(stat, $event)"
 				>
@@ -280,6 +280,7 @@ Aimeos.components['tree'] = {
 
 		load(stat, ev) {
 			if(stat.data._more) {
+				ev.preventDefault()
 				this.$refs.tree.remove(stat)
 				this.fetch(stat).then(items => {
 					this.$refs.tree.addMulti(items, stat?.parent)
