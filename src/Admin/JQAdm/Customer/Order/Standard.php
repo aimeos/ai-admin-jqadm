@@ -207,7 +207,7 @@ class Standard
 	{
 		$manager = \Aimeos\MShop::create( $this->context(), 'order' );
 
-		$search = $manager->filter();
+		$search = $manager->filter( false, true );
 		$search->setSortations( [$search->sort( '-', 'order.ctime' )] );
 
 		$search = $this->initCriteria( $search, $params );

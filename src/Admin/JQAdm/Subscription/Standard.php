@@ -101,10 +101,9 @@ class Standard
 				throw new \Aimeos\Admin\JQAdm\Exception( sprintf( $msg, 'id' ) );
 			}
 
-			$manager = \Aimeos\MShop::create( $context, 'subscription' );
 			$baseManager = \Aimeos\MShop::create( $context, 'order/base' );
 
-			$view->item = $manager->get( $id );
+			$view->item = $this->siteItem( 'subscription', (string) $id );
 			$view->itemBase = $baseManager->get( $view->item->getOrderBaseId(), ['order/base/address', 'order/base/product'] );
 			$view->itemData = $this->toArray( $view->item, true );
 			$view->itemBody = parent::copy();
@@ -140,7 +139,7 @@ class Standard
 			$baseId = ( $view->item->getOrderBaseId() ?: $view->param( 'item/subscription.ordbaseid' ) );
 
 			if( $baseId ) {
-				$view->itemBase = $baseManager->get( $baseId, ['order/base/address', 'order/base/product'] );
+				$view->itemBase = $this->siteItem( 'order/base', (string) $baseId, ['order/base/address', 'order/base/product'] );
 			} else {
 				$view->itemBase = $baseManager->create();
 			}
@@ -179,8 +178,7 @@ class Standard
 				throw new \Aimeos\Admin\JQAdm\Exception( sprintf( $msg, 'id' ) );
 			}
 
-			$search = $manager->filter()->slice( 0, count( (array) $ids ) );
-			$search->setConditions( $search->compare( '==', 'subscription.id', $ids ) );
+			$search = $manager->filter( false, true )->add( ['subscription.id' => $ids] )->slice( 0, count( (array) $ids ) );
 			$items = $manager->search( $search );
 
 			foreach( $items as $item )
@@ -260,10 +258,9 @@ class Standard
 				throw new \Aimeos\Admin\JQAdm\Exception( sprintf( $msg, 'id' ) );
 			}
 
-			$manager = \Aimeos\MShop::create( $context, 'subscription' );
 			$baseManager = \Aimeos\MShop::create( $context, 'order/base' );
 
-			$view->item = $manager->get( $id );
+			$view->item = $this->siteItem( 'subscription', (string) $id );
 			$view->itemBase = $baseManager->get( $view->item->getOrderBaseId(), ['order/base/address', 'order/base/product'] );
 			$view->itemData = $this->toArray( $view->item );
 			$view->itemBody = parent::get();
@@ -526,7 +523,7 @@ class Standard
 		$manager = \Aimeos\MShop::create( $this->context(), 'subscription' );
 
 		if( isset( $data['subscription.id'] ) && $data['subscription.id'] != '' ) {
-			$item = $manager->get( $data['subscription.id'] );
+			$item = $this->siteItem( 'subscription', (string) $data['subscription.id'] );
 		} else {
 			$item = $manager->create();
 		}

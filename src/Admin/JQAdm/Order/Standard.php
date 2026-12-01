@@ -109,6 +109,8 @@ class Standard
 				throw new \Aimeos\Admin\JQAdm\Exception( sprintf( $msg, 'id' ) );
 			}
 
+			$this->siteItem( 'order/base', (string) $id );
+
 			$manager = \Aimeos\MShop::create( $this->context(), 'order/base' );
 			$view->item = $manager->load( $id );
 
@@ -221,10 +223,9 @@ class Standard
 				throw new \Aimeos\Admin\JQAdm\Exception( sprintf( $msg, 'id' ) );
 			}
 
-			$manager = \Aimeos\MShop::create( $this->context(), 'order/base' );
 			$refs = ['order/base/address', 'order/base/coupon', 'order/base/product', 'order/base/service'];
 
-			$view->item = $manager->get( $id, $refs );
+			$view->item = $this->siteItem( 'order/base', (string) $id, $refs );
 			$view->itemData = $this->toArray( $view->item );
 			$view->itemBody = parent::get();
 		}
@@ -490,7 +491,7 @@ class Standard
 		$domains = ['order/base/address', 'order/base/product', 'order/base/service'];
 
 		if( isset( $data['order.base.id'] ) ) {
-			$basket = $manager->get( $data['order.base.id'], $domains )->off();
+			$basket = $this->siteItem( 'order/base', (string) $data['order.base.id'], $domains )->off();
 		} else {
 			$basket = $manager->create()->off();
 		}
