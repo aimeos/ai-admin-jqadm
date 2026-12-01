@@ -234,13 +234,16 @@ class Standard
 				continue;
 			}
 
+			// providers expect the amount to refund as positive values
 			$price = $priceManager->create()
-				->setValue( -(float) $entry['order.service.transaction.value'] )
-				->setCosts( -(float) $entry['order.service.transaction.costs'] )
+				->setValue( abs( (float) $entry['order.service.transaction.value'] ) )
+				->setCosts( abs( (float) $entry['order.service.transaction.costs'] ) )
 				->setCurrencyId( $service->getPrice()->getCurrencyId() );
 
+			$txPrice = ( clone $price )->setValue( -(float) $price->getValue() )->setCosts( -(float) $price->getCosts() );
+
 			$txItem = $manager->createServiceTransaction()
-				->setType( 'payment' )->setPrice( $price )
+				->setType( 'payment' )->setPrice( $txPrice )
 				->setStatus( \Aimeos\MShop\Order\Item\Base::PAY_REFUND );
 
 			$serviceItem = $serviceManager->get( (string) $service->getServiceId() );
