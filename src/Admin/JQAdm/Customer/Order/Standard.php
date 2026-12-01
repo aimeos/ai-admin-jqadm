@@ -184,7 +184,7 @@ class Standard
 	{
 		$manager = \Aimeos\MShop::create( $this->context(), 'order' );
 
-		$search = $manager->filter()->order( '-order.ctime' );
+		$search = $manager->filter( false, true )->order( '-order.ctime' );
 		$search = $this->initCriteria( $search, $params )->add( 'order.customerid', '==', $item->getId() );
 
 		return $manager->search( $search, [], $total );

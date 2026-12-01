@@ -118,6 +118,35 @@ class StandardTest extends \PHPUnit\Framework\TestCase
 	}
 
 
+	public function testGetInheritedParentOrder()
+	{
+		$param = ['site' => 'unittest', 'id' => $this->getOrderBaseItem()->getId()];
+		$helper = new \Aimeos\Base\View\Helper\Param\Standard( $this->view, $param );
+		$this->view->addHelper( 'param', $helper );
+
+		$locale = $this->context->locale();
+		$siteid = $locale->getSiteId() . '99.';
+		$sites = [
+			\Aimeos\MShop\Locale\Manager\Base::SITE_ONE => $siteid,
+			\Aimeos\MShop\Locale\Manager\Base::SITE_PATH => [$locale->getSiteId(), $siteid],
+			\Aimeos\MShop\Locale\Manager\Base::SITE_SUBTREE => $siteid,
+		];
+
+		// child site inheriting the orders of its parent site like in marketplaces
+		$values = ['locale.siteid' => $siteid] + $locale->toArray( true );
+		$this->context->setLocale( new \Aimeos\MShop\Locale\Item\Standard( $values, $locale->getSiteItem(), $sites ) );
+
+		$object = new \Aimeos\Admin\JQAdm\Order\Standard( $this->context );
+		$object->setAimeos( \TestHelper::getAimeos() );
+		$object->setView( $this->view );
+
+		$result = $object->get();
+
+		$this->assertStringNotContainsString( 'This is another comment.', $result );
+		$this->assertNotEmpty( $this->view->get( 'errors' ) );
+	}
+
+
 	public function testGetException()
 	{
 		$object = $this->getClientMock( 'getSubClients' );
