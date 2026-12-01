@@ -109,10 +109,9 @@ class Standard
 				throw new \Aimeos\Admin\JQAdm\Exception( sprintf( $msg, 'id' ) );
 			}
 
-			$manager = \Aimeos\MShop::create( $context, 'order' );
 			$refs = $context->config()->get( 'mshop/order/manager/subdomains', [] );
 
-			$view->item = $manager->get( $id, $refs );
+			$view->item = $this->siteItem( 'order', (string) $id, (array) $refs );
 			$view->itemData = $this->toArray( $view->item, true );
 			$view->itemBody = parent::copy();
 		}
@@ -223,10 +222,9 @@ class Standard
 				throw new \Aimeos\Admin\JQAdm\Exception( sprintf( $msg, 'id' ) );
 			}
 
-			$manager = \Aimeos\MShop::create( $context, 'order' );
 			$refs = $context->config()->get( 'mshop/order/manager/subdomains', [] );
 
-			$view->item = $manager->get( $id, $refs );
+			$view->item = $this->siteItem( 'order', (string) $id, (array) $refs );
 			$view->itemData = $this->toArray( $view->item );
 			$view->itemBody = parent::get();
 		}
@@ -521,7 +519,7 @@ class Standard
 
 		if( isset( $data['order.id'] ) ) {
 			$refs = $context->config()->get( 'mshop/order/manager/subdomains', [] );
-			$item = $manager->get( $data['order.id'], $refs )->off();
+			$item = $this->siteItem( 'order', (string) $data['order.id'], (array) $refs )->off();
 		} else {
 			$item = $manager->create()->off();
 		}
