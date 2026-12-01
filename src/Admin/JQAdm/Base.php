@@ -487,6 +487,34 @@ abstract class Base
 
 
 	/**
+	 * Returns the item for the given ID if it's related to the current site tree
+	 *
+	 * Orders and subscriptions are inherited from parent sites, e.g. in marketplaces,
+	 * so they are limited to the ones containing products of the current site tree
+	 * like in the list views.
+	 *
+	 * @param string $domain Domain of the item, e.g. "order" or "subscription"
+	 * @param string $id Unique item ID
+	 * @param string[] $ref List of domains whose items should be fetched too
+	 * @return \Aimeos\MShop\Common\Item\Iface Item object
+	 * @throws \Aimeos\MShop\Exception If no item with the given ID is found
+	 */
+	protected function siteItem( string $domain, string $id, array $ref = [] ) : \Aimeos\MShop\Common\Item\Iface
+	{
+		$key = str_replace( '/', '.', $domain ) . '.id';
+		$manager = \Aimeos\MShop::create( $this->context(), $domain );
+		$filter = $manager->filter( false, true )->add( $key, '==', $id )->slice( 0, 1 );
+
+		if( $item = $manager->search( $filter, $ref )->first() ) {
+			return $item;
+		}
+
+		$msg = $this->context()->translate( 'mshop', 'Item with ID "%2$s" in "%1$s" not found' );
+		throw new \Aimeos\MShop\Exception( sprintf( $msg, $key, $id ), 404 );
+	}
+
+
+	/**
 	 * Returns the available class names without namespace that are stored in the given path
 	 *
 	 * @param string $relpath Path relative to the include paths
