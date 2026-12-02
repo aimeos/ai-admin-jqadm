@@ -264,10 +264,10 @@ class Standard
 		$currencyManager = \Aimeos\MShop::create( $context, 'locale/currency' );
 
 		$search = $priceTypeManager->filter( true )->slice( 0, 10000 );
-		$search->add( 'price.type.domain', '==', 'attribute' )->order( 'price.type.code' );
+		$search->order( 'price.type.code' );
 
 		$listSearch = $listTypeManager->filter( true )->slice( 0, 10000 );
-		$listSearch->add( 'attribute.lists.type.domain', '==', 'price' )->order( 'attribute.lists.type.code' );
+		$listSearch->order( 'attribute.lists.type.code' );
 
 		$curSearch = $currencyManager->filter( true )->slice( 0, 10000 );
 
