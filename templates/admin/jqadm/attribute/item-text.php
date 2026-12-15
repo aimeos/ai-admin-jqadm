@@ -27,6 +27,7 @@ $enc = $this->encoder();
 		data-prompt="<?= $enc->attr( $this->translate( 'admin', 'Please insert the description of the text that should be generated here' ) ) ?>"
 		data-data="<?= $enc->attr( $this->get( 'textData', [] ) ) ?>"
 		data-siteid="<?= $this->site()->siteid() ?>"
+		data-markdown="<?= $enc->attr( array_values( (array) $this->config( 'mshop/text/manager/markdown/types', [] ) ) ) ?>"
 		data-domain="attribute" >
 
 		<div class="group-list" role="tablist" aria-multiselectable="true">
@@ -80,13 +81,18 @@ $enc = $this->encoder();
 
 								<div class="form-group row mandatory">
 									<div class="col-sm-12">
-										<textarea is="vue:ckeditor" v-if="element['_show']" class="form-control item-content" required="required"
+										<textarea is="vue:ckeditor" v-if="element['_show'] && markdown(element)" class="form-control item-content" required="required"
 											tabindex="<?= $enc->attr( $this->get( 'tabindex' ) ) ?>"
 											v-bind:editor="CKEditor"
-											v-bind:config="Aimeos.ckeditor"
+											v-bind:config="Aimeos.ckmarkdown"
 											v-bind:disabled="!can('change', index)"
 											v-bind:model-value="element['text.content']"
 											@blur="(...args) => update(element, ...args)"
+										></textarea>
+										<textarea v-else-if="element['_show']" class="form-control item-content" required="required" rows="5"
+											tabindex="<?= $enc->attr( $this->get( 'tabindex' ) ) ?>"
+											v-bind:readonly="!can('change', index)"
+											v-model="element['text.content']"
 										></textarea>
 										<textarea v-show="!element['_show']" class="form-control item-content" readonly
 											v-bind:name="`<?= $enc->js( $this->formparam( array( 'text', '_idx_', 'text.content' ) ) ) ?>`.replace('_idx_', index)"

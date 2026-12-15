@@ -14,18 +14,21 @@ Aimeos.Text = {
 				props: {
 					data: {type: String, default: '[]'},
 					domain: {type: String, default: ''},
+					markdown: {type: String, default: '[]'},
 					siteid: {type: String, default: ''},
 					prompt: {type: String, default: 'Please enter what kind of text you want to generate'},
 				},
 				data() {
 					return {
 						items: [],
+						mdtypes: [],
 					}
 				},
 				beforeMount() {
 					this.Aimeos = Aimeos;
 					this.CKEditor = ClassicEditor;
 					this.items = JSON.parse(this.data);
+					this.mdtypes = JSON.parse(this.markdown);
 
 					if(this.items[0]) {
 						this.items[0]['_show'] = true;
@@ -111,11 +114,20 @@ Aimeos.Text = {
 						label += ' : ' + this.items[idx]['text.label'].substr(0, 40);
 					} else if(this.items[idx]['text.content']) {
 						const doc = new DOMParser().parseFromString(this.items[idx]['text.content'], 'text/html');
-						label += ' : ' + (doc.body.textContent || "").substr(0, 40);
+						const text = (doc.body.textContent || '')
+							.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+							.replace(/[#*_~`>|]+/g, '')
+							.replace(/\s+/g, ' ').trim();
+						label += ' : ' + text.substr(0, 40);
 					}
 				}
 
 				return label;
+			},
+
+
+			markdown(element) {
+				return this.mdtypes.includes(element['text.type']);
 			},
 
 
@@ -159,12 +171,7 @@ Aimeos.Text = {
 
 
 			update(element, ev, editor) {
-				const text = editor.getData();
-				if(text.indexOf('<p>', 3) === -1 && text.lastIndexOf('</p>', 4) === -1) {
-					element['text.content'] = text.replace(/^<p>/, '').replace(/<\/p>$/, '')
-				} else {
-					element['text.content'] = text
-				}
+				element['text.content'] = editor.getData();
 			}
 		}
 	}

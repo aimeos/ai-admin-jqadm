@@ -43,6 +43,23 @@ Aimeos = {
 		]
 	},
 
+	ckmarkdown: {
+		licenseKey: 'GPL',
+		plugins: typeof CKEditorPlugins !== 'undefined' ? CKEditorPlugins : [],
+		removePlugins: ['Alignment', 'GeneralHtmlSupport', 'MediaEmbed', 'Style', 'Underline'],
+		language: document.querySelector('html').getAttribute('lang') || 'en',
+		toolbar: [
+			'link', '|',
+			'bold', 'italic', 'strikethrough', '|',
+			'undo', 'redo', '|',
+			'specialCharacters', 'removeFormat', '|',
+			'bulletedList', 'numberedList', '|',
+			'blockQuote', '|',
+			'insertTable', '|',
+			'sourceEditing'
+		]
+	},
+
 	flatpickr : {
 		datetimerange: {
 			allowInput: true,
