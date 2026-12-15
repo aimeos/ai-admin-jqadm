@@ -4,43 +4,29 @@ import { CkeditorPlugin } from '@ckeditor/ckeditor5-vue';
 
 import {
 	ClassicEditor,
-	Alignment,
 	Autoformat,
 	AutoImage,
 	AutoLink,
 	BlockQuote,
 	Bold,
 	Essentials,
-	FindAndReplace,
-	GeneralHtmlSupport,
 	Heading,
 	HorizontalLine,
 	Image,
-	ImageCaption,
-	ImageInsert,
-	ImageStyle,
-	ImageToolbar,
-	ImageUpload,
 	Indent,
-	IndentBlock,
 	Italic,
 	Link,
-	LinkImage,
 	List,
 	Markdown,
-	MediaEmbed,
 	PasteFromOffice,
 	RemoveFormat,
 	SourceEditing,
 	SpecialCharacters,
 	SpecialCharactersText,
 	Strikethrough,
-	Style,
 	Table,
 	TableToolbar,
-	TextTransformation,
-	Underline,
-	WordCount
+	TextTransformation
 } from 'ckeditor5';
 
 import 'ckeditor5/ckeditor5.css';
@@ -83,30 +69,19 @@ globalThis.confirmDatePlugin = confirmDatePlugin
 globalThis.CKEditor = CkeditorPlugin
 globalThis.ClassicEditor = ClassicEditor
 globalThis.CKEditorPlugins = [
-	Alignment,
 	Autoformat,
 	AutoImage,
 	AutoLink,
 	BlockQuote,
 	Bold,
 	Essentials,
-	FindAndReplace,
-	GeneralHtmlSupport,
 	Heading,
 	HorizontalLine,
 	Image,
-	ImageCaption,
-	ImageInsert,
-	ImageStyle,
-	ImageToolbar,
-	ImageUpload,
 	Indent,
-	IndentBlock,
 	Italic,
 	Link,
-	LinkImage,
 	List,
-	MediaEmbed,
 	Markdown,
 	PasteFromOffice,
 	RemoveFormat,
@@ -114,12 +89,9 @@ globalThis.CKEditorPlugins = [
 	SpecialCharacters,
 	SpecialCharactersText,
 	Strikethrough,
-	Style,
 	Table,
 	TableToolbar,
-	TextTransformation,
-	Underline,
-	WordCount
+	TextTransformation
 ]
 globalThis.LMap = LMap
 globalThis.LTileLayer = LTileLayer

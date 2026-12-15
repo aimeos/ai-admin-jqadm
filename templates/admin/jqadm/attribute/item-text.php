@@ -81,10 +81,10 @@ $enc = $this->encoder();
 
 								<div class="form-group row mandatory">
 									<div class="col-sm-12">
-										<textarea is="vue:ckeditor" v-if="element['_show'] && markdown(element)" class="form-control item-content" required="required"
+										<textarea is="vue:ckeditor" v-if="element['_show'] && mdtypes.includes(element['text.type'])" class="form-control item-content" required="required"
 											tabindex="<?= $enc->attr( $this->get( 'tabindex' ) ) ?>"
 											v-bind:editor="CKEditor"
-											v-bind:config="Aimeos.ckmarkdown"
+											v-bind:config="Aimeos.ckeditor"
 											v-bind:disabled="!can('change', index)"
 											v-bind:model-value="element['text.content']"
 											@blur="(...args) => update(element, ...args)"

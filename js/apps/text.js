@@ -126,11 +126,6 @@ Aimeos.Text = {
 			},
 
 
-			markdown(element) {
-				return this.mdtypes.includes(element['text.type']);
-			},
-
-
 			remove(idx) {
 				if(this.items[idx]) {
 					this.items.splice(idx, 1);
