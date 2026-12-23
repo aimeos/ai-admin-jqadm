@@ -291,7 +291,7 @@ $url = $this->link( 'admin/jqadm/url/get', ['resource' => 'product', 'id' => '_i
 							</div>
 							<a v-else class="items-field link act-view icon" v-bind:class="'status-' + item['product.status']"
 								tabindex="<?= $this->get( 'tabindex' ) ?>" target="_blank"
-								v-bind:href="`<?= $url ?>`.replace('_id_', item[prefix + 'refid'] || '')">
+								v-bind:href="`<?= $enc->js( $url ) ?>`.replace('_id_', item[prefix + 'refid'] || '')">
 								<span>{{ label(item) }}</span>
 							</a>
 						</td>

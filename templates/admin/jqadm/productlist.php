@@ -195,7 +195,7 @@ $url = $this->link( 'admin/jqadm/url/get', ['resource' => 'product', 'id' => '_i
 							<td v-if="fieldlist.includes('product.lists.parentid')" v-bind:class="css('parentid')">
 								<a class="items-field act-view" v-bind:class="'status-' + litem['product.status']"
 									tabindex="<?= $this->get( 'tabindex', 1 ) ?>" target="_blank"
-									v-bind:href="`<?= $url ?>`.replace('_id_', item['id'] || '')">
+									v-bind:href="`<?= $enc->js( $url ) ?>`.replace('_id_', item['id'] || '')">
 									{{ item['label'] }}<br>({{ item['code'] }})
 								</a>
 							</td>
