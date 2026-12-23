@@ -105,8 +105,9 @@ Aimeos.Catalog.Tree = {
 					}
 					return response.text()
 				}).then(data => {
-					this.update(data).init()
-					window.scrollTo({top: 0, behavior: 'smooth'})
+					this.update(data)
+					window.scrollTo(0, 0)
+					this.init()
 				}).catch(e => {
 					console.error(e)
 				})
