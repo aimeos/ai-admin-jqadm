@@ -18,6 +18,7 @@ jobs:
       - checkout
       - run: git clone --depth=50 --branch=2024.10 https://github.com/aimeos/aimeos-core ../aimeos-core
       - run: cd .. && mv project aimeos-core/ext/ai-admin-jqadm && mv aimeos-core project && cd project
+      - run: composer req -n --no-update "aimeos/aimeos-base:2024.10.x-dev"
       - restore_cache:
           keys:
             - php81-{{ checksum "composer.json" }}
@@ -42,6 +43,7 @@ jobs:
       - checkout
       - run: git clone --depth=50 --branch=2024.10 https://github.com/aimeos/aimeos-core ../aimeos-core
       - run: cd .. && mv project aimeos-core/ext/ai-admin-jqadm && mv aimeos-core project && cd project
+      - run: composer req -n --no-update "aimeos/aimeos-base:2024.10.x-dev"
       - restore_cache:
           keys:
             - php2-{{ checksum "composer.json" }}
@@ -67,6 +69,7 @@ jobs:
       - checkout
       - run: git clone --depth=50 --branch=2024.10 https://github.com/aimeos/aimeos-core ../aimeos-core
       - run: cd .. && mv project aimeos-core/ext/ai-admin-jqadm && mv aimeos-core project && cd project
+      - run: composer req -n --no-update "aimeos/aimeos-base:2024.10.x-dev"
       - restore_cache:
           keys:
             - php83-{{ checksum "composer.json" }}
@@ -91,6 +94,7 @@ jobs:
       - checkout
       - run: git clone --depth=50 --branch=2024.10 https://github.com/aimeos/aimeos-core ../aimeos-core
       - run: cd .. && mv project aimeos-core/ext/ai-admin-jqadm && mv aimeos-core project && cd project
+      - run: composer req -n --no-update "aimeos/aimeos-base:2024.10.x-dev"
       - restore_cache:
           keys:
             - php84-{{ checksum "composer.json" }}
