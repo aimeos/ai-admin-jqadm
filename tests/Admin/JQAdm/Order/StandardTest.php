@@ -79,7 +79,10 @@ class StandardTest extends \PHPUnit\Framework\TestCase
 
 		$this->assertStringContainsString( 'item?.address?.[`x||[].at.constructor(&apos;alert(1)&apos;)()`]', $result );
 		$this->assertStringNotContainsString( 'item?.address?.x||', $result );
-		$this->assertDoesNotMatchRegularExpression( '/(?<!\\\\)\$\{alert/', $result );
+		$this->assertStringContainsString( 'item?.address?.[`\${alert(1)}`]', $result );
+		$this->assertStringContainsString( 'item[address][\${alert(1)}][idx]', $result );
+		$this->assertStringNotContainsString( '[`${alert', $result );
+		$this->assertStringNotContainsString( '][${alert', $result );
 	}
 
 
