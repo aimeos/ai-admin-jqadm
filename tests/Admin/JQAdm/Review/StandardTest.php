@@ -56,6 +56,72 @@ class StandardTest extends \PHPUnit\Framework\TestCase
 	}
 
 
+	public function testBatchStatusOnly()
+	{
+		$manager = \Aimeos\MShop::create( $this->context, 'review' );
+		$item = $this->getItem();
+
+		$param = [
+			'site' => 'unittest',
+			'id' => [$item->getId()],
+			'item' => [
+				'review.status' => -1,
+				'review.rating' => 5,
+				'review.comment' => 'forged',
+				'review.customerid' => '-1',
+				'review.refid' => '-1',
+			],
+		];
+
+		$helper = new \Aimeos\Base\View\Helper\Param\Standard( $this->view, $param );
+		$this->view->addHelper( 'param', $helper );
+
+		$this->object->batch();
+
+		$saved = $manager->get( $item->getId() );
+		$status = $saved->getStatus();
+		$manager->save( $saved->setStatus( $item->getStatus() ) );
+
+		$this->assertEquals( -1, $status );
+		$this->assertEquals( $item->getRating(), $saved->getRating() );
+		$this->assertEquals( $item->getComment(), $saved->getComment() );
+		$this->assertEquals( $item->getCustomerId(), $saved->getCustomerId() );
+		$this->assertEquals( $item->getRefId(), $saved->getRefId() );
+	}
+
+
+	public function testBatchEmptyStatus()
+	{
+		$item = $this->getItem();
+
+		$param = ['site' => 'unittest', 'id' => [$item->getId()], 'item' => ['review.status' => '']];
+		$helper = new \Aimeos\Base\View\Helper\Param\Standard( $this->view, $param );
+		$this->view->addHelper( 'param', $helper );
+
+		$this->object->batch();
+
+		$saved = \Aimeos\MShop::create( $this->context, 'review' )->get( $item->getId() );
+		$this->assertEquals( $item->getStatus(), $saved->getStatus() );
+	}
+
+
+	public function testBatchEditor()
+	{
+		$item = $this->getItem();
+
+		$param = ['site' => 'unittest', 'id' => [$item->getId()], 'item' => ['review.status' => -1, 'review.rating' => 5]];
+		$helper = new \Aimeos\Base\View\Helper\Param\Standard( $this->view, $param );
+		$this->view->addHelper( 'param', $helper );
+		$this->view->addHelper( 'access', new \Aimeos\Base\View\Helper\Access\Standard( $this->view, ['editor'] ) );
+
+		$this->object->batch();
+
+		$saved = \Aimeos\MShop::create( $this->context, 'review' )->get( $item->getId() );
+		$this->assertEquals( $item->getStatus(), $saved->getStatus() );
+		$this->assertEquals( $item->getRating(), $saved->getRating() );
+	}
+
+
 	public function testDelete()
 	{
 		$this->assertEmpty( $this->getClientMock( ['redirect'], false )->delete() );
