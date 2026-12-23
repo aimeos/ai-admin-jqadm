@@ -522,7 +522,7 @@ $paymentStatusList = [
 								<div class="box">
 									<h2 class="col-sm-12 item-header"><?= $enc->html( $this->translate( 'admin/ext', $code ) ) ?></h2>
 
-									<div v-for="(addr, idx) in (item?.address?.<?= $enc->attr( $type ) ?> || [])" :key="idx">
+									<div v-for="(addr, idx) in (item?.address?.[`<?= $enc->js( $type ) ?>`] || [])" :key="idx">
 										<div class="address-short" @click="$set(addr, '_edit', !addr['_edit'])">
 											<span class="address-text">
 												{{ addr['order.address.company'] }}<br>
@@ -562,7 +562,7 @@ $paymentStatusList = [
 														<option value=""><?= $enc->html( $this->translate( 'admin', 'Please select' ) ) ?></option>
 
 														<?php foreach( $this->get( 'pageLangItems', [] ) as $langId => $langItem ) : ?>
-															<option value="<?= $enc->attr( $langId ) ?>" :selected="addr['order.address.languageid'] === `<?= $langId ?>`" >
+															<option value="<?= $enc->attr( $langId ) ?>" :selected="addr['order.address.languageid'] === `<?= $enc->js( $langId ) ?>`" >
 																<?= $enc->html( $this->translate( 'language', $langId ) ) ?>
 															</option>
 														<?php endforeach ?>
@@ -707,7 +707,7 @@ $paymentStatusList = [
 														</option>
 
 														<?php foreach( $this->get( 'countries', [] ) as $code => $label ) : ?>
-															<option value="<?= $enc->attr( $code ) ?>" :selected="addr['order.address.countryid'] === `<?= $code ?>`" >
+															<option value="<?= $enc->attr( $code ) ?>" :selected="addr['order.address.countryid'] === `<?= $enc->js( $code ) ?>`" >
 																<?= $enc->html( $label ) ?>
 															</option>
 														<?php endforeach ?>
