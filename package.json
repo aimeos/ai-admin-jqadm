@@ -24,7 +24,7 @@
   },
   "homepage": "https://github.com/aimeos/ai-admin-jqadm#readme",
   "dependencies": {
-    "ckeditor5": "^48.0.1",
+    "ckeditor5": "^49.3.2",
     "@ckeditor/ckeditor5-vue": "^7.4.2",
     "@he-tree/vue": "^2.10.5",
     "@vue-leaflet/vue-leaflet": "^0.10.1",
