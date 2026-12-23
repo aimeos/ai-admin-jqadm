@@ -90,6 +90,41 @@ class StandardTest extends \PHPUnit\Framework\TestCase
 	}
 
 
+	public function testGetAddressTypeEscaped()
+	{
+		$orderManager = \Aimeos\MShop::create( $this->context, 'order' );
+		$address = $orderManager->createAddress()->setLastname( 'test' );
+		$order = $orderManager->create()
+			->addAddress( clone $address, "x||[].at.constructor('alert(1)')()" )
+			->addAddress( clone $address, '${alert(1)}' );
+
+		$item = \Aimeos\MShop::create( $this->context, 'basket' )->create()->setId( 'test' )->setItem( $order );
+
+		$mock = $this->getMockBuilder( \Aimeos\MShop\Basket\Manager\Standard::class )
+			->setConstructorArgs( [$this->context] )
+			->onlyMethods( ['get'] )
+			->getMock();
+
+		$mock->expects( $this->once() )->method( 'get' )->willReturn( $item );
+
+		$param = ['site' => 'unittest', 'id' => 'test'];
+		$helper = new \Aimeos\Base\View\Helper\Param\Standard( $this->view, $param );
+		$this->view->addHelper( 'param', $helper );
+
+		\Aimeos\MShop::inject( \Aimeos\MShop\Basket\Manager\Standard::class, $mock );
+
+		try {
+			$result = $this->object->get();
+		} finally {
+			\Aimeos\MShop::inject( \Aimeos\MShop\Basket\Manager\Standard::class, null );
+		}
+
+		$this->assertStringContainsString( 'item?.address?.[`x||[].at.constructor(&apos;alert(1)&apos;)()`]', $result );
+		$this->assertStringNotContainsString( 'item?.address?.x||', $result );
+		$this->assertDoesNotMatchRegularExpression( '/(?<!\\\\)\$\{alert/', $result );
+	}
+
+
 	public function testGetException()
 	{
 		$object = $this->getClientMock( 'getSubClients' );

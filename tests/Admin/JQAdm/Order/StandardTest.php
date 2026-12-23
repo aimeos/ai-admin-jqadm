@@ -66,6 +66,23 @@ class StandardTest extends \PHPUnit\Framework\TestCase
 	}
 
 
+	public function testCreateAddressTypeEscaped()
+	{
+		$manager = \Aimeos\MShop::create( $this->context, 'order' );
+		$address = $manager->createAddress()->setLastname( 'test' );
+
+		$this->view->item = $manager->create()
+			->addAddress( clone $address, "x||[].at.constructor('alert(1)')()" )
+			->addAddress( clone $address, '${alert(1)}' );
+
+		$result = $this->object->create();
+
+		$this->assertStringContainsString( 'item?.address?.[`x||[].at.constructor(&apos;alert(1)&apos;)()`]', $result );
+		$this->assertStringNotContainsString( 'item?.address?.x||', $result );
+		$this->assertDoesNotMatchRegularExpression( '/(?<!\\\\)\$\{alert/', $result );
+	}
+
+
 	public function testCreateException()
 	{
 		$object = $this->getClientMock( 'getSubClients' );
