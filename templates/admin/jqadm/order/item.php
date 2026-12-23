@@ -522,7 +522,7 @@ $paymentStatusList = [
 								<div class="box" v-bind:class="{mismatch: !can('match')}">
 									<h2 class="item-header"><?= $enc->html( $this->translate( 'admin/code', $code ) ) ?></h2>
 
-									<div v-for="(addr, idx) in (item?.address?.<?= $enc->attr( $type ) ?> || [])" :key="idx">
+									<div v-for="(addr, idx) in (item?.address?.[`<?= $enc->js( $type ) ?>`] || [])" :key="idx">
 										<div class="address-short" @click="addr['_edit'] = !addr['_edit']">
 											<span class="address-text">
 												{{ addr['order.address.company'] }}<br>
@@ -562,7 +562,7 @@ $paymentStatusList = [
 														<option value=""><?= $enc->html( $this->translate( 'admin', 'Please select' ) ) ?></option>
 
 														<?php foreach( $this->get( 'pageLangItems', [] ) as $langId => $langItem ) : ?>
-															<option value="<?= $enc->attr( $langId ) ?>" :selected="addr['order.address.languageid'] === `<?= $langId ?>`" >
+															<option value="<?= $enc->attr( $langId ) ?>" :selected="addr['order.address.languageid'] === `<?= $enc->js( $langId ) ?>`" >
 																<?= $enc->html( $this->translate( 'language', $langId ) ) ?>
 															</option>
 														<?php endforeach ?>
@@ -707,7 +707,7 @@ $paymentStatusList = [
 														</option>
 
 														<?php foreach( $this->get( 'countries', [] ) as $code => $label ) : ?>
-															<option value="<?= $enc->attr( $code ) ?>" :selected="addr['order.address.countryid'] === `<?= $code ?>`" >
+															<option value="<?= $enc->attr( $code ) ?>" :selected="addr['order.address.countryid'] === `<?= $enc->js( $code ) ?>`" >
 																<?= $enc->html( $label ) ?>
 															</option>
 														<?php endforeach ?>
@@ -836,7 +836,7 @@ $paymentStatusList = [
 
 										<orderattr-table v-if="item?.service"
 											v-on:update:attributes="item['service'][`<?= $enc->js( $type ) ?>`][`<?= $enc->js( $serviceItem->getId() ) ?>`]['attributes'] = $event"
-											v-bind:items="item['service']['<?= $enc->js( $type ) ?>'][`<?= $enc->js( $serviceItem->getId() ) ?>`]['attributes']"
+											v-bind:items="item['service'][`<?= $enc->js( $type ) ?>`][`<?= $enc->js( $serviceItem->getId() ) ?>`]['attributes']"
 											v-bind:name="`<?= $enc->js( $this->formparam( ['item', 'service', $type, $serviceItem->getId(), '_idx_', '_key_'] ) ) ?>`"
 											v-bind:suggest="JSON.parse(`<?= $enc->js( $serviceAttrCodes[$type] ?? [] ) ?>`)"
 											v-bind:siteid="siteid"
