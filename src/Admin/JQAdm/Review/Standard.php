@@ -66,26 +66,17 @@ class Standard
 	public function batch() : ?string
 	{
 		$view = $this->view();
+		$status = $view->param( 'item/review.status', '' );
 
-		if( !empty( $ids = $view->param( 'id' ) ) )
+		// Reviews are customer content, only their moderation status can be changed in bulk
+		if( !empty( $ids = $view->param( 'id' ) ) && $status !== '' && $view->access( ['super', 'admin'] ) )
 		{
 			$manager = \Aimeos\MShop::create( $this->context(), 'review' );
 			$filter = $manager->filter()->add( ['review.id' => $ids] )->slice( 0, (int) count( (array) $ids ) );
 			$items = $manager->search( $filter, $this->getDomains() );
 
-			$data = $view->param( 'item', [] );
-
-			// The review status is a moderation control and must not be changed by editors
-			$status = $data['review.status'] ?? null;
-			unset( $data['review.status'] );
-
-			foreach( $items as $item )
-			{
-				if( $status !== null && $view->access( ['super', 'admin'] ) ) {
-					$item->setStatus( (int) $status );
-				}
-
-				$temp = $data; $item->fromArray( $temp, true );
+			foreach( $items as $item ) {
+				$item->setStatus( (int) $status );
 			}
 
 			$view->items = $items;
@@ -94,7 +85,12 @@ class Standard
 				$client->batch();
 			}
 
+			// recount the rating only once per rated item and only if a review status changed
+			$changed = $items->filter( fn( $item ) => $item->isModified() )
+				->unique( fn( $item ) => $item->getDomain() . '-' . $item->getRefId() );
+
 			$manager->save( $items );
+			$this->update( $changed );
 		}
 
 		return $this->redirect( 'review', 'search', null, 'save' );
@@ -483,6 +479,7 @@ class Standard
 	 */
 	protected function update( iterable $items ) : \Aimeos\Admin\JQAdm\Iface
 	{
+		$tags = [];
 		$context = $this->context();
 		$manager = \Aimeos\MShop::create( $context, 'review' );
 
@@ -493,7 +490,7 @@ class Standard
 				'review.refid' => $item->getRefId(),
 				'review.domain' => $domain,
 				'review.status' => 1
-			] );
+			] )->slice( 0, PHP_INT_MAX ); // all reviews up to mshop/common/manager/aggregate/limit
 
 			// @phpstan-ignore argument.type
 			$rateManager = \Aimeos\MShop::create( $context, (string) $domain === 'product' ? 'index' : $domain );
@@ -505,7 +502,12 @@ class Standard
 				$rateManager->rate( $item->getRefId(), 0, 0 );
 			}
 
-			$context->cache()->deleteByTags( [$domain, $domain . '-' . $item->getRefId()] );
+			$tags[$domain] = $domain;
+			$tags[] = $domain . '-' . $item->getRefId();
+		}
+
+		if( !empty( $tags ) ) {
+			$context->cache()->deleteByTags( $tags );
 		}
 
 		return $this;
